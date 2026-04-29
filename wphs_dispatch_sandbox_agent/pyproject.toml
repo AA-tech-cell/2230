@@ -1,0 +1,9 @@
+[project]
+name = "wphs-dispatch-sandbox-agent"
+version = "0.1.0"
+description = "A multi-agent dispatch sandbox for wind-solar-hydro-storage systems."
+requires-python = ">=3.9"
+authors = [{name = "WPHS Sandbox"}]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

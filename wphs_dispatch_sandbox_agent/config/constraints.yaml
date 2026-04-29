@@ -1,0 +1,36 @@
+# Wind-solar-hydro-storage dispatch sandbox configuration
+# Units are MW or MWh unless otherwise noted.
+
+hydro_min_mw: 800
+hydro_max_mw: 5800
+
+# Weekly average hydro target ratio under different hydrological regimes.
+# Actual target = ratio * hydro_max_mw.
+hydro_target_ratio:
+  low: 0.38
+  flat: 0.55
+  high: 0.72
+
+# Hydro modulation strength. Higher values make hydro track peak load and price more actively.
+hydro_peak_tracking_weight: 0.45
+hydro_renewable_relief_weight: 0.35
+
+psh_power_max_mw: 1600
+psh_energy_capacity_mwh: 8500
+psh_energy_initial_mwh: 4200
+psh_energy_min_mwh: 600
+psh_charge_efficiency: 0.88
+psh_discharge_efficiency: 0.90
+
+# Transmission / market boundary.
+grid_export_max_mw: 1800
+grid_import_max_mw: 5000
+
+# Price thresholds are estimated from the loaded dataset by quantile.
+low_price_quantile: 0.30
+high_price_quantile: 0.70
+
+# If true, PSH may perform a small amount of price-driven pumping from grid
+# during very low-price periods even without renewable surplus.
+allow_grid_charging: false
+max_grid_charging_mw: 300
